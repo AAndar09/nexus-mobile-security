@@ -1,0 +1,11 @@
+{
+  "notice": "Synthetic design example only; not an executable request.",
+  "schema_version": 1,
+  "operation": "deny_exact_domain",
+  "domain": "example.org",
+  "scope": "isolated-test-group",
+  "duration_seconds": 1800,
+  "reason": "Operator-requested temporary restriction",
+  "status": "proposed",
+  "requires_operator_approval": true
+}

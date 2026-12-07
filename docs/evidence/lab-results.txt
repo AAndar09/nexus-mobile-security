@@ -1,0 +1,68 @@
+Nexus 0.2.0 - repository and synthetic lab evidence
+Executed in packaging environment; not on the reference phone or Raspberry Pis.
+
+Python 3.13.5
+
+$ python3 scripts/check_repository.py
+PASS: required files, example JSON, local Markdown links and file hygiene
+
+$ python3 -m unittest discover -s tests -v
+test_domain_validation (test_lab.AgentLabTests.test_domain_validation) ... ok
+test_hunter_proposes_only_and_abstains (test_lab.AgentLabTests.test_hunter_proposes_only_and_abstains) ... ok
+test_invalid_scope (test_lab.AgentLabTests.test_invalid_scope) ... ok
+test_model_unavailable_does_not_stop_deterministic_actions (test_lab.AgentLabTests.test_model_unavailable_does_not_stop_deterministic_actions) ... ok
+test_pending_proposal_cannot_be_replaced (test_lab.AgentLabTests.test_pending_proposal_cannot_be_replaced) ... ok
+test_reject_and_duplicate_approval (test_lab.AgentLabTests.test_reject_and_duplicate_approval) ... ok
+test_repair_bounded_and_escalates (test_lab.AgentLabTests.test_repair_bounded_and_escalates) ... ok
+test_rule_requires_approval_and_unblock_is_reversible (test_lab.AgentLabTests.test_rule_requires_approval_and_unblock_is_reversible) ... ok
+test_unavailable_dns_does_not_change_rule (test_lab.AgentLabTests.test_unavailable_dns_does_not_change_rule) ... ok
+test_untrusted_text_is_inert (test_lab.AgentLabTests.test_untrusted_text_is_inert) ... ok
+test_verification_failure_restores_previous_state (test_lab.AgentLabTests.test_verification_failure_restores_previous_state) ... ok
+test_broken_link (test_repository.RepositoryTests.test_broken_link) ... ok
+test_file_hygiene (test_repository.RepositoryTests.test_file_hygiene) ... ok
+test_invalid_json (test_repository.RepositoryTests.test_invalid_json) ... ok
+test_missing_file (test_repository.RepositoryTests.test_missing_file) ... ok
+test_outside_root_link (test_repository.RepositoryTests.test_outside_root_link) ... ok
+test_skip_external_and_fenced_code (test_repository.RepositoryTests.test_skip_external_and_fenced_code) ... ok
+test_valid_fixture (test_repository.RepositoryTests.test_valid_fixture) ... ok
+test_valid_relative_link (test_repository.RepositoryTests.test_valid_relative_link) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.036s
+
+OK
+
+$ python3 -m lab.nexus_lab
+NEXUS OFFLINE LAB - synthetic data and simulated effects only
+> status
+Commander: DNS healthy; model flag available; 0 simulated blocked domain(s).
+> block example.org
+Guardian: proposed block example.org for synthetic-test-client; approve or reject.
+> check example.org
+Guardian: example.org is allowed in simulation.
+> approve
+Guardian: example.org is blocked in the simulated backend.
+> check example.org
+Guardian: example.org is blocked in simulation.
+> unblock example.org
+Guardian: proposed unblock example.org for synthetic-test-client; approve or reject.
+> approve
+Guardian: example.org is allowed in the simulated backend.
+> check example.org
+Guardian: example.org is allowed in simulation.
+> scan ads.example.org
+Hunter: ads.example.org is an advertising candidate (synthetic catalogue match); review only.
+> scan www.example.org
+Hunter: www.example.org is essential in the synthetic catalogue; no rule proposed.
+> scan unknown.example.org
+Hunter: unknown.example.org is unknown; domain name alone is insufficient; no change.
+> fault
+Lab: simulated service fault injected.
+> repair
+Mechanic: simulated bounded restart verified; service healthy.
+> model off
+Commander: simulated inference availability off.
+> check example.org
+Guardian: example.org is allowed in simulation.
+> audit
+Lab audit: block example.org: verified in simulation; unblock example.org: verified in simulation; simulated restart: service healthy

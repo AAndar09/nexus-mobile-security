@@ -1,0 +1,12 @@
+{
+  "notice": "Reference inventory, not discovered devices. TEST-NET addresses only; replace locally and never commit live inventory.",
+  "nodes": [
+    {"name": "sentinel", "hardware": "Raspberry Pi 3 Model B", "role": "dns", "ram_gb": 1, "address": "192.0.2.53", "status": "Pi-hole owner-reported operational", "os_version": null, "pihole_version": null},
+    {"name": "cortex", "hardware": "Raspberry Pi 4 Model B", "role": "control", "ram_gb": 4, "address": "192.0.2.54", "status": "reference hardware assumed available", "os_version": null},
+    {"name": "athena", "hardware": "Raspberry Pi 5", "role": "inference", "ram_gb": 8, "address": "192.0.2.55", "status": "reference hardware assumed available", "os_version": null},
+    {"name": "nexus", "hardware": "Samsung Galaxy S10+", "role": "mobile_client", "address": null, "status": "reference hardware available", "android_version": null}
+  ],
+  "upstream_dns": null,
+  "remote_access_enabled": null,
+  "live_agent_integration_verified": false
+}
